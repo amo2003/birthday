@@ -48,6 +48,23 @@ function App() {
   }, []);
 
   useEffect(() => {
+    const startFromFirstGesture = () => {
+      const audio = audioRef.current;
+      if (!audio || !audio.paused) return;
+      audio.play().then(() => {
+        setPlaying(true);
+        setNeedsTap(false);
+      }).catch(() => setNeedsTap(true));
+    };
+    window.addEventListener('pointerdown', startFromFirstGesture, { once: true });
+    window.addEventListener('keydown', startFromFirstGesture, { once: true });
+    return () => {
+      window.removeEventListener('pointerdown', startFromFirstGesture);
+      window.removeEventListener('keydown', startFromFirstGesture);
+    };
+  }, []);
+
+  useEffect(() => {
     if (screen !== 2) return undefined;
     const cards = document.querySelectorAll('.gallery-item');
     if (!('IntersectionObserver' in window)) {
