@@ -1,4 +1,4 @@
-# For Manikh ♡
+# For  ♡
 
 A small React birthday memory page. The opening page leads into a note, four photo memories, and a birthday letter. Layout adapts for phones and desktop.
 
