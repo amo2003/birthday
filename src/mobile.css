@@ -199,7 +199,8 @@
 
   .birthday-date {
     position: absolute;
-    left: 8%;
+    left: auto;
+    right: 8%;
     top: 13%;
     z-index: 6;
     display: block;
