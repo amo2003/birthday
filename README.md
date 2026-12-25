@@ -20,3 +20,9 @@ npm run dev
 ## Deploy to Vercel
 
 Import this folder as a Vercel project. Vercel detects Vite automatically; the build command is `npm run build` and the output directory is `dist`.
+
+## Deploy to GitHub Pages
+
+The included GitHub Actions workflow builds and deploys the site when you push to `main`. The Vite base path is configured for the repository name `birthday`.
+
+After pushing the project, open the repository's **Settings → Pages** and set **Build and deployment → Source** to **GitHub Actions**. The published URL will be `https://amo2003.github.io/birthday/` if the repository stays under the `amo2003` account.

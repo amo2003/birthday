@@ -26,7 +26,8 @@ const photoNames = [
   'IMG_7872 (1).jpg',
 ];
 
-const photoUrl = (name) => `/memories/${encodeURIComponent(name)}`;
+const publicUrl = (path) => `${import.meta.env.BASE_URL}${path}`;
+const photoUrl = (name) => publicUrl(`memories/${encodeURIComponent(name)}`);
 
 function App() {
   const [screen, setScreen] = useState(0);
@@ -109,7 +110,7 @@ function App() {
     <div className="grain" aria-hidden="true" />
     {openingWindow && <div className="window-transition" aria-hidden="true"><div className="window-panel window-panel-left"><span className="window-handle"/></div><div className="window-panel window-panel-right"><span className="window-handle"/></div><span className="window-spark">♡</span></div>}
     <header className="topbar">
-      <button className="wordmark" onClick={() => navigate(0)} aria-label="Go to beginning"><span className="wordmark-heart">♡</span><img className="cake-mark" src="/birthday-cake.png" alt=""/> a little something</button>
+      <button className="wordmark" onClick={() => navigate(0)} aria-label="Go to beginning"><span className="wordmark-heart">♡</span><img className="cake-mark" src={publicUrl('birthday-cake.png')} alt=""/> a little something</button>
       <div className="top-right"><span className="date-label">MADE WITH LOVE · 2026</span><button className="sound-toggle" onClick={playSong} aria-label={playing ? 'Pause music' : 'Play music'}>{playing ? <Pause size={15}/> : <Music2 size={15}/>}<span>{playing ? 'PAUSE' : 'OUR SONG'}</span></button></div>
     </header>
 
@@ -143,7 +144,7 @@ function App() {
     {screen === 2 && showMobileContinue && <button className="mobile-next-fab" onClick={next}>Continue to birthday note <ArrowRight size={16}/></button>}
     <footer className="footer"><span>FOR MANIKH, WITH ALL MY HEART</span><span className="footer-heart">♥</span><span>SCROLL LESS, LOVE MORE</span></footer>
     <button className={`music-fab ${playing ? 'is-playing' : ''}`} onClick={playSong} aria-label={playing ? 'Pause birthday song' : 'Play birthday song'}>{playing ? <Volume2 size={18}/> : <Play size={17}/>}<span>{playing ? 'happy birthday ♡' : needsTap ? 'tap to play birthday song' : 'happy birthday ♡'}</span><span className="music-bars"><i/><i/><i/><i/></span></button>
-    <audio ref={audioRef} src="/song.wav" autoPlay loop preload="auto" onPause={() => setPlaying(false)} onPlay={() => { setPlaying(true); setNeedsTap(false); }} />
+    <audio ref={audioRef} src={publicUrl('song.wav')} autoPlay loop preload="auto" onPause={() => setPlaying(false)} onPlay={() => { setPlaying(true); setNeedsTap(false); }} />
   </main>;
 }
 
