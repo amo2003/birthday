@@ -31,20 +31,25 @@ const photoNames = [
 ];
 
 const publicUrl = (path) => `${import.meta.env.BASE_URL}${path}`;
-const photoUrl = (name) => publicUrl(`memories/${encodeURIComponent(name)}`);const fireworkPalette = ['#c77c6e', '#e7b879', '#f0d5b2', '#fff7ec'];
+const photoUrl = (name) => publicUrl(`memories/${encodeURIComponent(name)}`);const fireworkPalette = ['#c65d4b', '#e67d45', '#d39a25', '#a84958', '#f0b84a'];
 const fireworkBursts = [
-  { x: '16%', y: '26%' },
-  { x: '50%', y: '20%' },
-  { x: '84%', y: '28%' },
+  { x: '10%', y: '20%' },
+  { x: '30%', y: '42%' },
+  { x: '50%', y: '16%' },
+  { x: '70%', y: '42%' },
+  { x: '90%', y: '20%' },
+  { x: '24%', y: '68%' },
+  { x: '76%', y: '68%' },
+  { x: '50%', y: '52%' },
 ].map((origin, burstIndex) => ({
   ...origin,
-  sparks: Array.from({ length: 18 }, (_, index) => {
-    const angle = (index / 18) * Math.PI * 2 + burstIndex * 0.31;
-    const distance = 90 + Math.random() * 150;
+  sparks: Array.from({ length: 32 }, (_, index) => {
+    const angle = (index / 32) * Math.PI * 2 + burstIndex * 0.31;
+    const distance = 150 + Math.random() * 280;
     return {
       dx: `${Math.cos(angle) * distance}px`,
       dy: `${Math.sin(angle) * distance}px`,
-      delay: `${burstIndex * 80 + (index % 4) * 18}ms`,
+      delay: `${burstIndex * 360 + (index % 4) * 45}ms`,
       color: fireworkPalette[(index + burstIndex) % fireworkPalette.length],
     };
   }),
