@@ -3,7 +3,6 @@ import { ArrowDown, ArrowLeft, ArrowRight, Heart, Music2, Pause, Play, Volume2 }
 import './gallery.css';
 
 const photoNames = [
-  '20251218_154928 (1).jpg',
   '20251218_160530 (1).jpg',
   '20260829_125324 (1).jpg',
   '20261215_162626 (1).jpg',
@@ -28,10 +27,28 @@ const photoNames = [
   '20261108_160729.jpg',
   'IMG-20260409-WA0019.jpg',
   'IMG-20261118-WA0050.jpg',
+  '20251218_154928 (1).jpg',
 ];
 
 const publicUrl = (path) => `${import.meta.env.BASE_URL}${path}`;
-const photoUrl = (name) => publicUrl(`memories/${encodeURIComponent(name)}`);
+const photoUrl = (name) => publicUrl(`memories/${encodeURIComponent(name)}`);const fireworkPalette = ['#c77c6e', '#e7b879', '#f0d5b2', '#fff7ec'];
+const fireworkBursts = [
+  { x: '16%', y: '26%' },
+  { x: '50%', y: '20%' },
+  { x: '84%', y: '28%' },
+].map((origin, burstIndex) => ({
+  ...origin,
+  sparks: Array.from({ length: 18 }, (_, index) => {
+    const angle = (index / 18) * Math.PI * 2 + burstIndex * 0.31;
+    const distance = 90 + Math.random() * 150;
+    return {
+      dx: `${Math.cos(angle) * distance}px`,
+      dy: `${Math.sin(angle) * distance}px`,
+      delay: `${burstIndex * 80 + (index % 4) * 18}ms`,
+      color: fireworkPalette[(index + burstIndex) % fireworkPalette.length],
+    };
+  }),
+}));
 
 function App() {
   const [screen, setScreen] = useState(0);
@@ -150,20 +167,20 @@ function App() {
 
       {screen === 1 && <div className="intro-screen screen-in">
         <div className="intro-art"><div className="sun-disc"/><div className="intro-photo photo-frame"><img src={photoUrl('IMG-20240127-WA0021 (1).jpg')} onError={(event) => { event.currentTarget.style.display = 'none'; }} alt="Our first date"/><span className="photo-fallback"><span className="fallback-icon">✿</span><b>just us, being us</b><small>one of my favourites</small></span></div><span className="floating-heart">♡</span><span className="handwritten">our first date</span></div>
-        <div className="intro-copy"><div className="eyebrow"><span className="eyebrow-line"/> CHAPTER ONE · A LITTLE REMINDER</div><h2>Before we begin,<br/>just know <em>this:</em></h2><p>Getting to know you has been one of my life's loveliest surprises. So I saved a few little moments here — the ones that make me smile every time.</p><p className="muted-copy">Tap through. They're all yours.</p><button className="text-button" onClick={next}>See all our photos <span>→</span></button><div className="screen-index">01 <span>/</span> 03</div></div>
+        <div className="intro-copy"><div className="eyebrow"><span className="eyebrow-line"/> CHAPTER ONE · A LITTLE REMINDER</div><h2>Before we begin,<br/>just know <em>this:</em></h2><p>Getting to know you has been one of my life's loveliest surprises. So I saved a few little moments here — the ones that make me smile every time.</p><p className="muted-copy">Tap through. They're all yours.</p><button className="text-button" onClick={next}>See all our photos <span aria-hidden="true"><ArrowRight size={18}/></span></button><div className="screen-index">01 <span>/</span> 03</div></div>
         <div className="intro-now-art"><div className="now-disc"/><div className="now-photo photo-frame"><img src={photoUrl('20261219_154912 (1).jpg')} onError={(event) => { event.currentTarget.style.display = 'none'; }} alt="A recent photo of us"/><span className="photo-fallback"><span className="fallback-icon">♡</span><b>us, now</b></span></div><span className="now-caption">this is now</span></div>
       </div>}
 
       {screen === 2 && <div className="gallery-page screen-in">
         <div className="gallery-heading"><div className="eyebrow centered"><span className="eyebrow-line"/> OUR LITTLE COLLECTION <span className="eyebrow-line"/></div><h2>All these little <em>moments.</em></h2><p>Every photo holds a piece of us. Take your time and scroll through, my love.</p><span className="gallery-count">{photoNames.length} MEMORIES · KEEP SCROLLING ↓</span></div>
-        <div className="gallery-list">{photoNames.map((name, index) => <figure className={`gallery-item ${index % 2 ? 'tilt-left' : 'tilt-right'}`} key={name}>
+        <div className="gallery-list">{photoNames.map((name, index) => <figure className={`gallery-item ${index % 2 ? 'tilt-left' : 'tilt-right'} ${name === '20261108_160729.jpg' ? 'show-her-more' : ''}`} key={name}>
           <div className="gallery-image"><span className="gallery-placeholder">♡</span><img src={photoUrl(name)} alt={`Our memory ${index + 1}`} loading={index < 2 ? 'eager' : 'lazy'} onError={(event) => { event.currentTarget.style.display = 'none'; }}/></div>
           <figcaption><div className="gallery-caption-copy"><span>{name === 'IMG-20240127-WA0021 (1).jpg' ? 'OUR FIRST DATE' : `MEMORY ${String(index + 1).padStart(2, '0')}`}</span><small>{name === 'IMG-20240127-WA0021 (1).jpg' ? 'The day our story began.' : 'one for keeps'}</small></div><span className="gallery-caption-heart">♡</span></figcaption>
         </figure>)}</div>
         <div className="gallery-end"><span className="gallery-end-flower">✿</span><p>And every day with you gives me another one to keep.</p><button className="primary-button desktop-gallery-next" onClick={next}>One more thing <ArrowRight size={17}/></button></div>
       </div>}
 
-      {screen === 3 && <div className="ending-screen screen-in"><div className="ending-spark">✳</div><div className="eyebrow centered"><span className="eyebrow-line"/> THE BEST PART IS STILL AHEAD <span className="eyebrow-line"/></div><h2>Happy birthday,<br/><em>my Manikh.</em></h2><p className="ending-message">I hope this next trip around the sun brings you the gentlest mornings, the loudest laughs, and all the little things your heart has been wishing for.</p><div className="signature">I love you, always <span>♡</span></div><p className="sudu-note">Oyage sudu oyata godak adarei.</p><button className="primary-button replay-button" onClick={() => navigate(0)}>Read it all again <Heart size={16}/></button><div className="ending-decoration">✿ &nbsp; ✳ &nbsp; ♡</div></div>}
+      {screen === 3 && <div className="ending-screen screen-in"><div className="fireworks" aria-hidden="true">{fireworkBursts.map((burst, burstIndex) => <div className="firework-burst" key={burstIndex} style={{ '--origin-x': burst.x, '--origin-y': burst.y }}>{burst.sparks.map((spark, sparkIndex) => <i key={sparkIndex} style={{ '--spark-x': spark.dx, '--spark-y': spark.dy, '--spark-delay': spark.delay, '--spark-color': spark.color }}/>)}</div>)}</div><div className="ending-spark">✳</div><div className="eyebrow centered"><span className="eyebrow-line"/> THE BEST PART IS STILL AHEAD <span className="eyebrow-line"/></div><h2>Happy birthday,<br/><em>my Manikh.</em></h2><p className="ending-message">I hope this next trip around the sun brings you the gentlest mornings, the loudest laughs, and all the little things your heart has been wishing for.</p><div className="signature">I love you, always <span>♡</span></div><p className="sudu-note">Oyage sudu oyata godak adarei.</p><button className="primary-button replay-button" onClick={() => navigate(0)}>Read it all again <Heart size={16}/></button><div className="ending-decoration">✿ &nbsp; ✳ &nbsp; ♡</div></div>}
     </section>
 
     {screen > 0 && <button className="back-link" onClick={back}><ArrowLeft size={14}/> BACK</button>}
