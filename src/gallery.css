@@ -75,3 +75,9 @@
 .primary-button{border-radius:999px;padding-left:22px;padding-right:22px}
 .sudu-note{margin:-13px 0 20px;color:#b77567;font:20px Caveat,cursive;letter-spacing:.2px}
 @media(max-width:760px){.sudu-note{font-size:18px;margin:-10px 0 16px}}
+.intro-screen{width:min(1120px,92%);grid-template-columns:minmax(0,1.2fr) minmax(0,.95fr);gap:5%}
+.intro-art{width:100%}
+.intro-photo{position:absolute;left:2px;right:auto;top:58px;width:260px;height:340px;transform:rotate(-5deg)}
+.now-photo{right:2px;top:58px;width:260px;height:340px;padding:7px;transform:rotate(6deg)}
+.now-caption{right:5px;bottom:48px}
+@media(max-width:760px){.intro-screen{grid-template-columns:1fr}.intro-art{height:min(36svh,270px);min-height:210px;max-height:250px}.intro-photo{left:0;right:auto;top:14px;width:min(43vw,165px);height:min(56vw,215px);transform:rotate(-5deg)}.now-photo{right:0;top:14px;width:min(43vw,165px);height:min(56vw,215px);transform:rotate(6deg)}.now-caption{right:0;bottom:9px;font-size:20px}.floating-heart{left:9px;top:2px}}
