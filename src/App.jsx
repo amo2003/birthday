@@ -22,6 +22,14 @@ const photoNames = [
   'IMG-20260616-WA0001 (1).jpg',
   'IMG-20261202-WA0012 (1).jpg',
   'IMG-20261202-WA0013 (1).jpg',
+  '20260309_102125.jpg',
+  '20260309_112525.jpg',
+  '20260819_143049.jpg',
+  '20261108_160729.jpg',
+  'IMG-20260409-WA0019.jpg',
+  'IMG-20260930-WA0003.jpg',
+  'IMG-20261118-WA0050.jpg',
+  '01_selfie-2.png',
 ];
 
 const publicUrl = (path) => `${import.meta.env.BASE_URL}${path}`;
