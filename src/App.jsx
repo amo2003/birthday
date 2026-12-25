@@ -22,8 +22,6 @@ const photoNames = [
   'IMG-20260616-WA0001 (1).jpg',
   'IMG-20261202-WA0012 (1).jpg',
   'IMG-20261202-WA0013 (1).jpg',
-  'IMG_7869 (1).jpg',
-  'IMG_7872 (1).jpg',
 ];
 
 const publicUrl = (path) => `${import.meta.env.BASE_URL}${path}`;
@@ -139,6 +137,7 @@ function App() {
           <button className="primary-button" onClick={next}>Open your little surprise <ArrowRight size={17}/></button>
           <div className="hero-foot"><span>TAKE YOUR TIME</span><span className="foot-rule"/><span>THERE'S A LITTLE LOVE IN EVERY PAGE</span></div>
         </div>
+        <div className="hero-left-memory photo-frame"><img src={photoUrl('01_selfie-2.png')} onError={(event) => { event.currentTarget.style.display = 'none'; }} alt="A little illustrated portrait of us"/><span className="hero-memory-note">us, always ♡</span></div>
         <div className="hero-visual"><div className="photo-frame hero-photo"><img src={photoUrl('FB_IMG_1736817879911 (1).jpg')} onError={(event) => { event.currentTarget.style.display = 'none'; }} alt="Manikh's favourite portrait"/><span className="photo-fallback"><span className="fallback-icon">♡</span><b>our favourite photo</b><small>a little memory of us</small></span></div><div className="photo-caption"><span className="caption-star">✳</span><span>my favourite<br/><i>view in the world</i></span></div><div className="orbit orbit-one"/><div className="orbit orbit-two"/></div>
         <div className="scroll-hint" onClick={next}><span>A LITTLE SURPRISE AWAITS</span><ArrowDown size={14}/></div>
       </div>}
