@@ -130,11 +130,12 @@
     position: absolute;
     left: 8%;
     right: auto;
-    top: 5%;
+    top: 3%;
     z-index: 6;
     display: flex;
-    align-items: center;
-    gap: 9px;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0;
     color: #a94f43;
     transform: rotate(-3deg);
   }
@@ -142,7 +143,7 @@
   .milestone-candles {
     display: flex;
     align-items: flex-end;
-    gap: 4px;
+    gap: 5px;
     padding-top: 13px;
   }
 
@@ -186,9 +187,9 @@
   }
 
   .milestone-label {
-    margin-top: 9px;
+    margin-top: 3px;
     color: #805447;
-    font: 600 16px Caveat, cursive;
+    font: 600 14px Caveat, cursive;
     white-space: nowrap;
   }
 
@@ -199,7 +200,7 @@
   .birthday-date {
     position: absolute;
     left: 8%;
-    top: 15%;
+    top: 13%;
     z-index: 6;
     display: block;
     padding: 5px 11px 6px;
@@ -258,7 +259,7 @@
     position: absolute;
     left: 5%;
     top: auto;
-    bottom: 12%;
+    bottom: 8%;
     z-index: 3;
     width: clamp(72px, 22vw, 92px);
     height: clamp(92px, 28vw, 118px);
@@ -266,6 +267,7 @@
     background: #fff;
     box-shadow: 0 10px 24px #49372c30;
     transform: rotate(-8deg);
+    pointer-events: none;
   }
 
   .hero-left-memory img {
