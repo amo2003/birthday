@@ -95,3 +95,5 @@
 .text-button:hover{transform:translateY(-2px);background:#634f46}
 .text-button span{display:grid;place-items:center;width:33px;height:33px;border-radius:50%;background:var(--rose);color:#fff;font-size:19px;line-height:1}
 @media(max-width:760px){.back-link{left:12px;bottom:calc(12px + env(safe-area-inset-bottom));padding:10px 13px}.text-button{margin-top:16px}}
+.hero-left-memory{display:none}
+@media(min-width:1500px){.hero-left-memory{display:block;position:absolute;left:-190px;top:28%;z-index:3;width:180px;height:228px;padding:8px;background:#fff;box-shadow:0 14px 32px #49372c2a;transform:rotate(-8deg)}.hero-left-memory img{inset:8px;width:calc(100% - 16px);height:calc(100% - 16px);object-fit:cover}.hero-memory-note{position:absolute;z-index:3;right:8px;bottom:9px;padding:4px 8px;background:#fbf6f1eF;color:#aa7164;font:16px Caveat,cursive;transform:rotate(2deg)}}
