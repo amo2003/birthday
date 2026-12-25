@@ -81,3 +81,11 @@
 .now-photo{right:2px;top:58px;width:260px;height:340px;padding:7px;transform:rotate(6deg)}
 .now-caption{right:5px;bottom:48px}
 @media(max-width:760px){.intro-screen{grid-template-columns:1fr}.intro-art{height:min(36svh,270px);min-height:210px;max-height:250px}.intro-photo{left:0;right:auto;top:14px;width:min(43vw,165px);height:min(56vw,215px);transform:rotate(-5deg)}.now-photo{right:0;top:14px;width:min(43vw,165px);height:min(56vw,215px);transform:rotate(6deg)}.now-caption{right:0;bottom:9px;font-size:20px}.floating-heart{left:9px;top:2px}}
+.intro-screen{width:min(1480px,94%);grid-template-columns:minmax(260px,.9fr) minmax(410px,1.15fr) minmax(260px,.9fr);gap:3%}
+.intro-art,.intro-now-art{position:relative;width:100%;height:470px;min-width:0}
+.intro-photo{left:50%;right:auto;top:58px;width:260px;height:340px;transform:translateX(-50%) rotate(-5deg)}
+.now-disc{position:absolute;left:50%;top:50%;width:320px;height:320px;border-radius:50%;background:#eee2d8;transform:translate(-50%,-50%)}
+.now-photo{left:50%;right:auto;top:58px;width:260px;height:340px;padding:7px;transform:translateX(-50%) rotate(6deg)}
+.now-caption{right:50%;bottom:48px;transform:translateX(50%) rotate(6deg);white-space:nowrap}
+@media(max-width:1000px){.intro-screen{width:90%;grid-template-columns:minmax(230px,.9fr) minmax(350px,1.2fr);gap:5%}.intro-now-art{grid-column:1/-1;height:300px}.intro-now-art .now-photo{top:3px;width:205px;height:270px}.intro-now-art .now-disc{width:250px;height:250px;top:48%}.intro-now-art .now-caption{bottom:4px}}
+@media(max-width:760px){.intro-screen{width:88%;grid-template-columns:1fr;gap:3px}.intro-art,.intro-now-art{grid-column:auto;width:100%;height:min(36svh,270px);min-height:210px;max-height:250px}.intro-photo{left:50%;right:auto;top:7px;width:min(55vw,190px);height:min(70vw,235px);transform:translateX(-50%) rotate(-5deg)}.intro-now-art .now-photo{left:50%;right:auto;top:7px;width:min(55vw,190px);height:min(70vw,235px);transform:translateX(-50%) rotate(6deg)}.intro-now-art .now-disc{width:225px;height:225px;top:50%}.intro-now-art .now-caption{right:50%;bottom:0;font-size:20px;transform:translateX(50%) rotate(6deg)}.floating-heart{left:9%;top:0}}
