@@ -168,6 +168,7 @@ function App() {
         <div className="hero-left-memory photo-frame"><img src={photoUrl('01_selfie-2.png')} onError={(event) => { event.currentTarget.style.display = 'none'; }} alt="A little illustrated portrait of us"/><span className="hero-memory-note">us, always ♡</span></div>
         <div className="hero-visual"><div className="photo-frame hero-photo"><img src={photoUrl('FB_IMG_1736817879911 (1).jpg')} onError={(event) => { event.currentTarget.style.display = 'none'; }} alt="Manikh's favourite portrait"/><span className="photo-fallback"><span className="fallback-icon">♡</span><b>our favourite photo</b><small>a little memory of us</small></span></div><span className="birthday-date">2003.12.26</span><div className="photo-caption"><span className="caption-star">✳</span><span>my favourite<br/><i>view in the world</i></span></div><div className="orbit orbit-one"/><div className="orbit orbit-two"/></div>
         <div className="hero-milestone" aria-label="23 years completed"><div className="milestone-candles" aria-hidden="true"><span className="number-candle">2</span><span className="number-candle">3</span></div><span className="milestone-label">years completed</span></div>
+        <span className="birthday-date mobile-birthday-date">2003.12.26</span>
         <div className="scroll-hint" onClick={next}><span>A LITTLE SURPRISE AWAITS</span><ArrowDown size={14}/></div>
       </div>}
 

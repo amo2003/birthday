@@ -178,7 +178,15 @@
 
 .ending-screen .ending-decoration {
   position: absolute;
-  z-index: 2;
+  z-index: 1;
+  pointer-events: none;
+}
+
+.ending-screen .replay-button {
+  position: relative;
+  top: 44px;
+  z-index: 5;
+  pointer-events: auto;
 }
 
 .hero-milestone {
@@ -257,6 +265,10 @@
 }
 
 .birthday-date {
+  display: none;
+}
+
+.mobile-birthday-date {
   display: none;
 }
 

@@ -123,6 +123,94 @@
     max-height: 365px;
     margin: 0;
     justify-self: stretch;
+    transform: translateY(30px);
+  }
+
+  .hero-milestone {
+    position: absolute;
+    left: 8%;
+    right: auto;
+    top: 5%;
+    z-index: 6;
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    color: #a94f43;
+    transform: rotate(-3deg);
+  }
+
+  .milestone-candles {
+    display: flex;
+    align-items: flex-end;
+    gap: 4px;
+    padding-top: 13px;
+  }
+
+  .number-candle {
+    position: relative;
+    display: inline-block;
+    color: #bd675a;
+    background: repeating-linear-gradient(125deg, #a84740 0 5px, #f2a17f 5px 10px, #fff0d8 10px 15px, #c96f5e 15px 20px);
+    background-clip: text;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    -webkit-text-stroke: 0.45px #a9554d;
+    filter: drop-shadow(1px 3px 2px #59372f45);
+    font: 700 48px/0.82 'Playfair Display', serif;
+  }
+
+  .number-candle::before {
+    content: '';
+    position: absolute;
+    top: -13px;
+    left: 50%;
+    width: 10px;
+    height: 14px;
+    clip-path: polygon(50% 0, 70% 31%, 100% 65%, 86% 91%, 62% 100%, 36% 100%, 12% 88%, 0 65%, 32% 30%);
+    background: radial-gradient(ellipse at 50% 74%, #fffbd8 0 17%, #ffe16f 23% 42%, #f4a239 50% 68%, #df6547 80% 100%);
+    transform: translateX(-50%);
+    filter: drop-shadow(0 0 5px #e9a348cc);
+    animation: candle-flicker 1.15s ease-in-out infinite alternate;
+  }
+
+  .number-candle::after {
+    content: '';
+    position: absolute;
+    top: -3px;
+    left: 50%;
+    width: 1px;
+    height: 5px;
+    border-radius: 2px;
+    background: #62483d;
+    transform: translateX(-50%);
+  }
+
+  .milestone-label {
+    margin-top: 9px;
+    color: #805447;
+    font: 600 16px Caveat, cursive;
+    white-space: nowrap;
+  }
+
+  .hero-visual > .birthday-date {
+    display: none;
+  }
+
+  .birthday-date {
+    position: absolute;
+    left: 8%;
+    top: 15%;
+    z-index: 6;
+    display: block;
+    padding: 5px 11px 6px;
+    border: 1px solid #d8b8a9;
+    border-radius: 999px;
+    background: #fffaf5;
+    box-shadow: 0 4px 12px #49372c18;
+    color: #965647;
+    font: 600 16px/1 Caveat, cursive;
+    letter-spacing: 0.9px;
+    transform: rotate(-2deg);
   }
 
   .hero h1 {
@@ -170,7 +258,7 @@
     position: absolute;
     left: 5%;
     top: auto;
-    bottom: 17%;
+    bottom: 12%;
     z-index: 3;
     width: clamp(72px, 22vw, 92px);
     height: clamp(92px, 28vw, 118px);
