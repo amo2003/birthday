@@ -27,9 +27,7 @@ const photoNames = [
   '20260819_143049.jpg',
   '20261108_160729.jpg',
   'IMG-20260409-WA0019.jpg',
-  'IMG-20260930-WA0003.jpg',
   'IMG-20261118-WA0050.jpg',
-  '01_selfie-2.png',
 ];
 
 const publicUrl = (path) => `${import.meta.env.BASE_URL}${path}`;
